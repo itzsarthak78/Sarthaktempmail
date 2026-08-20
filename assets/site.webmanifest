@@ -1,0 +1,13 @@
+{
+  "name": "Sarthak Temp Mail",
+  "short_name": "Temp Mail",
+  "description": "Free disposable temporary email powered by Mail.tm",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "apple-touch-icon.svg", "sizes": "180x180", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4ed8"
+}
