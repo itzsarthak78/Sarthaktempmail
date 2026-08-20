@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sarthak Temp Mail — Free Disposable Temporary Email</title>
+  <meta name="description" content="Generate a free temporary email address, receive messages instantly with attachments, and keep your real inbox private. Powered by Mail.tm.">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="canonical" href="https://temp.sarthak.app/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.svg">
+  <link rel="manifest" href="assets/site.webmanifest">
+  <meta property="og:title" content="Sarthak Temp Mail — Free Disposable Temporary Email">
+  <meta property="og:description" content="Generate a free temporary email address, receive messages instantly with attachments, and keep your real inbox private.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://temp.sarthak.app/">
+  <meta property="og:image" content="https://temp.sarthak.app/assets/apple-touch-icon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sarthak Temp Mail — Free Disposable Temporary Email">
+  <meta name="twitter:description" content="Free temporary email with real-time inbox, attachment support and zero setup.">
+  <meta name="twitter:image" content="https://temp.sarthak.app/assets/apple-touch-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/dompurify.min.js" defer></script>
+  <script src="assets/mailtm.js" defer></script>
+  <script src="assets/ui.js" defer></script>
+  <script src="assets/home.js" defer></script>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow"><span class="dot"></span> Powered by Mail.tm</div>
+        <h1>Temporary email that protects your real inbox.</h1>
+        <p class="lead">Generate a disposable email address in one click. Receive messages, read them, download attachments — all without signing up or giving away your real address.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#generator" data-icon="bolt">Generate Address</a>
+          <a class="btn btn-ghost" href="inbox.html" data-icon="inbox">Open Inbox</a>
+        </div>
+        <div class="hero-meta">
+          <span class="item" data-icon="check">No signup required</span>
+          <span class="item" data-icon="check">Attachments supported</span>
+          <span class="item" data-icon="check">Works on any device</span>
+        </div>
+      </div>
+
+      <div id="generator" class="gen-card" aria-live="polite">
+        <div class="gen-label"><span data-icon="mail"></span> Your temporary address</div>
+        <div class="gen-empty" id="genEmpty">
+          <span data-icon="mail" style="display:block"></span>
+          <div class="hint">No address yet. Generate one to begin.</div>
+          <button id="generateBtn" class="btn btn-primary bigbtn" data-icon="bolt">Generate Temporary Email</button>
+        </div>
+        <div id="genReady" hidden>
+          <div class="gen-input-row">
+            <span class="addr" id="addrText">…</span>
+          </div>
+          <div class="gen-actions">
+            <button class="btn btn-soft" id="copyBtn" data-icon="copy">Copy</button>
+            <button class="btn btn-primary" id="openInbox" data-icon="inbox">Open Inbox</button>
+            <button class="btn btn-ghost" id="refreshBtn" data-icon="refresh">Refresh</button>
+            <button class="btn btn-ghost" id="resetBtn" data-icon="plus">New address</button>
+          </div>
+          <p class="subtle mt-12">Status: <span id="liveBadge" class="badge live"><span class="dot"></span> Active</span> · <span id="countMeta">0 messages</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Features</div>
+        <h2>Everything you need from a temp mail</h2>
+        <p>Designed for the moments when you don't want to share your personal address — signups, downloads, newsletters, anything.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="card card-pad feature card-hover">
+          <div class="icon" data-icon="bolt"></div>
+          <h3>Instant address</h3>
+          <p>One click generates a working mailbox on an active Mail.tm domain.</p>
+        </div>
+        <div class="card card-pad feature card-hover">
+          <div class="icon" data-icon="inbox"></div>
+          <h3>Real-time inbox</h3>
+          <p>Incoming messages appear automatically and refresh on demand.</p>
+        </div>
+        <div class="card card-pad feature card-hover">
+          <div class="icon" data-icon="paperclip"></div>
+          <h3>Attachments</h3>
+          <p>Download and open files safely without executing them inside the page.</p>
+        </div>
+        <div class="card card-pad feature card-hover">
+          <div class="icon" data-icon="shield"></div>
+          <h3>Privacy focused</h3>
+          <p>HTML email content is sanitized and rendered in a sandboxed frame.</p>
+        </div>
+        <div class="card card-pad feature card-hover">
+          <div class="icon" data-icon="globe"></div>
+          <h3>Works anywhere</h3>
+          <p>Mobile-first layout, responsive design, keyboard friendly.</p>
+        </div>
+        <div class="card card-pad feature card-hover">
+          <div class="icon" data-icon="spark"></div>
+          <h3>No setup</h3>
+          <p>No account forms, no passwords to remember before you even start.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">How it works</div>
+        <h2>From address to inbox in seconds</h2>
+        <p>A short walkthrough of the only flow you'll need.</p>
+      </div>
+      <div class="steps">
+        <div class="card card-pad step">
+          <div class="ico" data-icon="spark"></div>
+          <h4>1. Generate</h4>
+          <p>Click "Generate Address" — we'll set up a new mailbox instantly.</p>
+        </div>
+        <div class="card card-pad step">
+          <div class="ico" data-icon="copy"></div>
+          <h4>2. Share</h4>
+          <p>Copy the address and paste it wherever you need a quick signup.</p>
+        </div>
+        <div class="card card-pad step">
+          <div class="ico" data-icon="inbox"></div>
+          <h4>3. Receive</h4>
+          <p>Incoming messages appear in your inbox automatically.</p>
+        </div>
+        <div class="card card-pad step">
+          <div class="ico" data-icon="download"></div>
+          <h4>4. Read</h4>
+          <p>Open a message, read it, then download attachments as needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>Common questions</h2>
+        <p>If anything is unclear, our <a href="contact.html">contact page</a> is one click away.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What is a temporary email?</summary>
+          <p>A temporary email is a short-lived, disposable mailbox. You can use it to receive verification codes or signup messages without exposing your real address. Once you reset the mailbox, the old one is gone for good.</p>
+        </details>
+        <details>
+          <summary>How long does my mailbox stay available?</summary>
+          <p>Mailboxes live as long as you keep this session. If you reset the mailbox or clear your browser data, the previous mailbox stops being usable. Mail.tm's backend may also expire inactive accounts over time.</p>
+        </details>
+        <details>
+          <summary>Can I receive attachments?</summary>
+          <p>Yes. Sarthak Temp Mail surfaces attachments from every incoming message. Click download to open or save the file. Attachments are streamed via authenticated requests so they are not exposed by URL alone.</p>
+        </details>
+        <details>
+          <summary>What happens when a mailbox expires?</summary>
+          <p>If a session is no longer valid, the inbox will ask you to generate a new temporary address. We never silently lose your data — reset is always explicit.</p>
+        </details>
+        <details>
+          <summary>How is my data handled?</summary>
+          <p>We store only a small amount of functional data (your temporary mailbox session) locally on this device. We do not run our own analytics or advertising trackers. See our <a href="privacy.html">Privacy Policy</a>.</p>
+        </details>
+        <details>
+          <summary>Are there any Mail.tm limitations?</summary>
+          <p>Sending is not supported — this is a receive-only service. Attachment size is limited by Mail.tm's quota. The free public Mail.tm instance may rate-limit heavy usage; if this happens the UI will let you retry.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-slot"></div>
+</body>
+</html>
